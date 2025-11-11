@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: data-science-dashboard
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn data_science_dash_app:server
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
